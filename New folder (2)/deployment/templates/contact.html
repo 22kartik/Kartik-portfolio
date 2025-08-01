@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}Kartik - Contact{% endblock %}
+
+{% block content %}
+<!-- Contact Hero Section -->
+<section class="contact-hero py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">Get In Touch</h1>
+                <p class="lead mb-5">
+                    I'm always interested in new opportunities, exciting projects, or just having a chat about technology. 
+                    Feel free to reach out!
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-5">
+                <div class="contact-info-card text-center">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-envelope fa-3x text-primary"></i>
+                    </div>
+                    <h5>Email</h5>
+                    <p class="text-muted mb-2">Kartikrajput2208@gmail.com</p>
+                    <a href="mailto:Kartikrajput2208@gmail.com" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-envelope me-1"></i>Send Email
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-5">
+                <div class="contact-info-card text-center">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-phone fa-3x text-success"></i>
+                    </div>
+                    <h5>Phone</h5>
+                    <p class="text-muted mb-2">+91 7495019390</p>
+                    <a href="tel:+917495019390" class="btn btn-outline-success btn-sm">
+                        <i class="fas fa-phone me-1"></i>Call Now
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-5">
+                <div class="contact-info-card text-center">
+                    <div class="contact-icon mb-3">
+                        <i class="fab fa-linkedin fa-3x text-info"></i>
+                    </div>
+                    <h5>LinkedIn</h5>
+                    <p class="text-muted mb-2">Connect with me</p>
+                    <a href="https://www.linkedin.com/in/kartik-kumar-7677aa243/" 
+                       class="btn btn-outline-info btn-sm" target="_blank">
+                        <i class="fab fa-linkedin me-1"></i>Connect
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="contact-form-card">
+                    <h2 class="text-center mb-5">Send Me a Message</h2>
+                    <form method="POST" action="{{ url_for('contact') }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <input type="text" class="form-control" id="subject" name="subject" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" name="message" rows="6" 
+                                      placeholder="Tell me about your project, opportunity, or just say hello!" required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Location Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="location-card">
+                    <h2 class="text-center mb-5">Location</h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 mb-4">
+                            <div class="location-info">
+                                <h5><i class="fas fa-map-marker-alt text-danger me-2"></i>Address</h5>
+                                <p class="mb-3">
+                                    64FF, Prime City<br>
+                                    Kharar, Mohali<br>
+                                    Punjab, India
+                                </p>
+                                <h5><i class="fas fa-graduation-cap text-primary me-2"></i>Education</h5>
+                                <p class="mb-3">
+                                    Chandigarh Group of Colleges<br>
+                                    Landran, Punjab
+                                </p>
+                                <h5><i class="fas fa-clock text-success me-2"></i>Best Time to Contact</h5>
+                                <p class="mb-0">
+                                    Monday - Friday: 9:00 AM - 6:00 PM<br>
+                                    Weekend: Available for urgent matters
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="location-map">
+                                <div class="map-placeholder">
+                                    <i class="fas fa-map fa-5x text-muted mb-3"></i>
+                                    <h5>Interactive Map</h5>
+                                    <p class="text-muted">Map integration can be added here</p>
+                                    <a href="https://maps.google.com/?q=Kharar,Mohali,Punjab" 
+                                       class="btn btn-outline-primary" target="_blank">
+                                        <i class="fas fa-external-link-alt me-1"></i>View on Google Maps
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Contact Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-4">Quick Contact Options</h2>
+                <p class="lead mb-5">
+                    Prefer a different way to get in touch? Here are some quick options:
+                </p>
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="quick-contact-card">
+                            <i class="fab fa-whatsapp fa-3x text-success mb-3"></i>
+                            <h5>WhatsApp</h5>
+                            <p class="text-muted">Quick chat</p>
+                            <a href="https://wa.me/917495019390" class="btn btn-success btn-sm" target="_blank">
+                                <i class="fab fa-whatsapp me-1"></i>Message
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="quick-contact-card">
+                            <i class="fab fa-telegram fa-3x text-info mb-3"></i>
+                            <h5>Telegram</h5>
+                            <p class="text-muted">Instant messaging</p>
+                            <a href="https://t.me/kartikrajput" class="btn btn-info btn-sm" target="_blank">
+                                <i class="fab fa-telegram me-1"></i>Message
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="quick-contact-card">
+                            <i class="fab fa-github fa-3x text-dark mb-3"></i>
+                            <h5>GitHub</h5>
+                            <p class="text-muted">View my code</p>
+                            <a href="https://github.com/kartikrajput" class="btn btn-dark btn-sm" target="_blank">
+                                <i class="fab fa-github me-1"></i>Profile
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="quick-contact-card">
+                            <i class="fas fa-download fa-3x text-primary mb-3"></i>
+                            <h5>Resume</h5>
+                            <p class="text-muted">Download CV</p>
+                            <a href="{{ url_for('download_resume') }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-download me-1"></i>Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Response Time Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-4">Response Time</h2>
+                <p class="lead mb-4">
+                    I typically respond to messages within 24 hours during weekdays. 
+                    For urgent matters, feel free to call or use WhatsApp.
+                </p>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="response-time-card">
+                            <i class="fas fa-clock fa-2x mb-2"></i>
+                            <h5>Email</h5>
+                            <p>Within 24 hours</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="response-time-card">
+                            <i class="fas fa-phone fa-2x mb-2"></i>
+                            <h5>Phone</h5>
+                            <p>Immediate</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="response-time-card">
+                            <i class="fab fa-whatsapp fa-2x mb-2"></i>
+                            <h5>WhatsApp</h5>
+                            <p>Within 2 hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

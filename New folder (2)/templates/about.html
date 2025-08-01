@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Kartik - About{% endblock %}
+
+{% block content %}
+<!-- About Hero Section -->
+<section class="about-hero py-5 mt-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="about-content">
+                    <h1 class="display-4 fw-bold mb-4">About Me</h1>
+                    <p class="lead mb-4">
+                        I'm a passionate Computer Science Engineering student at Chandigarh Group of Colleges, 
+                        specializing in Artificial Intelligence and Machine Learning. I love creating innovative 
+                        solutions and exploring new technologies.
+                    </p>
+                    <div class="about-stats row text-center">
+                        <div class="col-4">
+                            <h3 class="text-primary fw-bold">3+</h3>
+                            <p class="text-muted">Projects</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="text-primary fw-bold">4+</h3>
+                            <p class="text-muted">Certifications</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="text-primary fw-bold">2+</h3>
+                            <p class="text-muted">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-image text-center">
+                    <img src="{{ url_for('static', filename='images/profile.jpg') }}" 
+                         alt="Kartik" 
+                         class="img-fluid rounded shadow-lg"
+                         onerror="this.src='{{ url_for('static', filename='images/default-profile.jpg') }}'">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">Education</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0">Bachelor of Technology in Artificial Intelligence and Machine Learning</h5>
+                                        <span class="badge bg-primary">2022-2026</span>
+                                    </div>
+                                    <h6 class="card-subtitle mb-2 text-muted">Chandigarh Group of Colleges, Landran</h6>
+                                    <p class="card-text">
+                                        Currently pursuing my B.Tech degree with a focus on AI and ML technologies. 
+                                        Learning advanced concepts in machine learning, data science, and software engineering.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0">Intermediate (CBSE)</h5>
+                                        <span class="badge bg-secondary">2021-2022</span>
+                                    </div>
+                                    <h6 class="card-subtitle mb-2 text-muted">Indus Public School, Jind</h6>
+                                    <p class="card-text">
+                                        Completed 12th standard with 72% marks. Focused on science stream with mathematics.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="card-title mb-0">Matriculation (CBSE)</h5>
+                                        <span class="badge bg-secondary">2019-2020</span>
+                                    </div>
+                                    <h6 class="card-subtitle mb-2 text-muted">Christ Raja Convent School, Jind</h6>
+                                    <p class="card-text">
+                                        Completed 10th standard with 80% marks. Strong foundation in core subjects.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Personal Information Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">Personal Information</h2>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="info-card">
+                            <h5><i class="fas fa-user me-2 text-primary"></i>Personal Details</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Date of Birth:</strong> 22-08-2003</li>
+                                <li><strong>Father's Name:</strong> Ashok Kumar</li>
+                                <li><strong>Mother's Name:</strong> Rekha</li>
+                                <li><strong>Address:</strong> 64FF, Prime City, Kharar, Mohali</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="info-card">
+                            <h5><i class="fas fa-language me-2 text-primary"></i>Languages Known</h5>
+                            <div class="language-badges">
+                                <span class="badge bg-success me-2 mb-2">English</span>
+                                <span class="badge bg-success me-2 mb-2">Hindi</span>
+                                <span class="badge bg-success me-2 mb-2">Punjabi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Achievements Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">Achievements & Certifications</h2>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="achievement-card">
+                            <h5><i class="fas fa-trophy me-2 text-warning"></i>Academic Achievements</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Qualified for SIH'23 2nd Round</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Attended many technical workshops by GDSC CEC</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Attended Drone Workshop by ACIC Rise Association</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Attended GITHUB Session by GDSC CEC</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="achievement-card">
+                            <h5><i class="fas fa-certificate me-2 text-info"></i>Certifications</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-award text-success me-2"></i>AWS Academy Graduate - AWS Academy Data Engineering</li>
+                                <li><i class="fas fa-award text-success me-2"></i>AWS Academy Graduate - AWS Academy Cloud Computing</li>
+                                <li><i class="fas fa-award text-success me-2"></i>Python by Infosys</li>
+                                <li><i class="fas fa-award text-success me-2"></i>Introduction to AI by Udemy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Extra Curricular Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">Extra Curricular Activities</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card text-center">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5>Leadership</h5>
+                            <p>Worked as Coordinator at Eminence</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card text-center">
+                            <i class="fas fa-puzzle-piece fa-3x text-primary mb-3"></i>
+                            <h5>Event Organization</h5>
+                            <p>Organized events related to Riddles</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card text-center">
+                            <i class="fas fa-gamepad fa-3x text-primary mb-3"></i>
+                            <h5>Interests & Hobbies</h5>
+                            <p>Sports, Writing, Gaming, Painting</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-4">Interested in Working Together?</h2>
+                <p class="lead mb-4">
+                    I'm always open to discussing new opportunities, interesting projects, 
+                    or just having a chat about technology and innovation.
+                </p>
+                <a href="{{ url_for('contact') }}" class="btn btn-light btn-lg">
+                    <i class="fas fa-envelope me-2"></i>Get In Touch
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

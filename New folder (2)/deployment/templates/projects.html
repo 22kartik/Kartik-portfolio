@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block title %}Kartik - Projects{% endblock %}
+
+{% block content %}
+<!-- Projects Hero Section -->
+<section class="projects-hero py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">My Projects</h1>
+                <p class="lead mb-5">
+                    Here are some of the projects I've worked on, showcasing my skills in Flutter development, 
+                    web development, and mobile application development.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Grid Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            {% for project in projects %}
+            <div class="col-lg-6 mb-5">
+                <div class="project-card h-100">
+                    <div class="project-image">
+                        <img src="{{ url_for('static', filename='images/' + project.image) }}" 
+                             alt="{{ project.title }}" 
+                             class="img-fluid rounded-top"
+                             onerror="this.src='{{ url_for('static', filename='images/default-project.jpg') }}'">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="btn btn-light btn-sm me-2">
+                                    <i class="fas fa-eye me-1"></i>View
+                                </a>
+                                <a href="#" class="btn btn-outline-light btn-sm">
+                                    <i class="fab fa-github me-1"></i>Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title">{{ project.title }}</h3>
+                            <span class="project-role">Developer</span>
+                        </div>
+                        <p class="project-description">{{ project.description }}</p>
+                        
+                        <div class="project-details">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="detail-item">
+                                        <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                        <span class="detail-label">Duration:</span>
+                                        <span class="detail-value">{{ project.duration }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="detail-item">
+                                        <i class="fas fa-users text-primary me-2"></i>
+                                        <span class="detail-label">Team Size:</span>
+                                        <span class="detail-value">{{ project.team_size }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="detail-item mt-2">
+                                <i class="fas fa-desktop text-primary me-2"></i>
+                                <span class="detail-label">Environment:</span>
+                                <span class="detail-value">{{ project.environment }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-technologies">
+                            <h6 class="tech-title">Technologies Used:</h6>
+                            <div class="tech-tags">
+                                {% for tech in project.technologies %}
+                                <span class="badge bg-primary me-1 mb-1">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div class="project-features">
+                            <h6 class="features-title">Key Features:</h6>
+                            <ul class="features-list">
+                                {% if project.title == 'Wallpaper App' %}
+                                    <li>Search wallpapers by category and interest</li>
+                                    <li>User-friendly interface with smooth navigation</li>
+                                    <li>High-quality wallpaper collection</li>
+                                    <li>Cross-platform mobile application</li>
+                                {% elif project.title == 'Facebook UI Clone' %}
+                                    <li>Pixel-perfect Facebook interface replication</li>
+                                    <li>Responsive design for different screen sizes</li>
+                                    <li>Interactive UI components</li>
+                                    <li>Modern Flutter widgets and animations</li>
+                                {% elif project.title == 'Photography Web Page' %}
+                                    <li>Free photo upload functionality</li>
+                                    <li>Responsive web design</li>
+                                    <li>Clean and modern interface</li>
+                                    <li>User-friendly photo management</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Project Statistics Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-5">Project Statistics</h2>
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-code fa-3x text-primary"></i>
+                            </div>
+                            <h3 class="stat-number">{{ projects|length }}</h3>
+                            <p class="stat-label">Total Projects</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-mobile-alt fa-3x text-success"></i>
+                            </div>
+                            <h3 class="stat-number">2</h3>
+                            <p class="stat-label">Mobile Apps</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-globe fa-3x text-info"></i>
+                            </div>
+                            <h3 class="stat-number">1</h3>
+                            <p class="stat-label">Web Projects</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock fa-3x text-warning"></i>
+                            </div>
+                            <h3 class="stat-number">92</h3>
+                            <p class="stat-label">Days Total</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technologies Overview Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">Technologies I Work With</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="tech-category">
+                            <h5><i class="fas fa-mobile-alt me-2 text-primary"></i>Mobile Development</h5>
+                            <div class="tech-list">
+                                <span class="badge bg-primary me-1 mb-1">Flutter</span>
+                                <span class="badge bg-primary me-1 mb-1">Dart</span>
+                                <span class="badge bg-primary me-1 mb-1">Mobile UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="tech-category">
+                            <h5><i class="fas fa-globe me-2 text-success"></i>Web Development</h5>
+                            <div class="tech-list">
+                                <span class="badge bg-success me-1 mb-1">HTML</span>
+                                <span class="badge bg-success me-1 mb-1">CSS</span>
+                                <span class="badge bg-success me-1 mb-1">Responsive Design</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="tech-category">
+                            <h5><i class="fas fa-database me-2 text-info"></i>Backend & Database</h5>
+                            <div class="tech-list">
+                                <span class="badge bg-info me-1 mb-1">MySQL</span>
+                                <span class="badge bg-info me-1 mb-1">Data Management</span>
+                                <span class="badge bg-info me-1 mb-1">API Integration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Future Projects Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-4">What's Next?</h2>
+                <p class="lead mb-5">
+                    I'm constantly learning and working on new projects. Here are some areas I'm exploring:
+                </p>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="future-project-card">
+                            <i class="fas fa-robot fa-3x text-info mb-3"></i>
+                            <h5>AI/ML Projects</h5>
+                            <p class="text-muted">Exploring machine learning and artificial intelligence applications</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="future-project-card">
+                            <i class="fas fa-cloud fa-3x text-primary mb-3"></i>
+                            <h5>Cloud Applications</h5>
+                            <p class="text-muted">Building scalable applications using AWS and cloud technologies</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="future-project-card">
+                            <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                            <h5>Data Science</h5>
+                            <p class="text-muted">Working with data analysis and visualization projects</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-4">Interested in My Work?</h2>
+                <p class="lead mb-4">
+                    I'm always open to discussing new project opportunities, collaborations, 
+                    or just having a chat about technology and development.
+                </p>
+                <div class="cta-buttons">
+                    <a href="{{ url_for('contact') }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-envelope me-2"></i>Get In Touch
+                    </a>
+                    <a href="{{ url_for('download_resume') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-download me-2"></i>Download Resume
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

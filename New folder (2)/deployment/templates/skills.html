@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}Kartik - Skills{% endblock %}
+
+{% block content %}
+<!-- Skills Hero Section -->
+<section class="skills-hero py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">My Skills & Competencies</h1>
+                <p class="lead mb-5">
+                    A comprehensive overview of my technical skills, programming languages, 
+                    and interpersonal competencies that I've developed through my academic journey and projects.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Programming Languages Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">
+                    <i class="fas fa-laptop-code me-2"></i>Programming Languages
+                </h2>
+                <div class="row">
+                    {% for language in skills.programming_languages %}
+                    <div class="col-md-4 mb-4">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                {% if language == 'C' %}
+                                    <i class="fas fa-code fa-2x text-primary"></i>
+                                {% elif language == 'C++' %}
+                                    <i class="fas fa-code fa-2x text-primary"></i>
+                                {% elif language == 'Core Java' %}
+                                    <i class="fab fa-java fa-2x text-primary"></i>
+                                {% elif language == 'Flutter' %}
+                                    <i class="fas fa-mobile-alt fa-2x text-primary"></i>
+                                {% elif language == 'HTML' %}
+                                    <i class="fab fa-html5 fa-2x text-primary"></i>
+                                {% elif language == 'CSS' %}
+                                    <i class="fab fa-css3-alt fa-2x text-primary"></i>
+                                {% else %}
+                                    <i class="fas fa-code fa-2x text-primary"></i>
+                                {% endif %}
+                            </div>
+                            <h5 class="skill-name">{{ language }}</h5>
+                            <div class="skill-level">
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Databases & Operating Systems Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="row">
+                    <!-- Databases -->
+                    <div class="col-md-6 mb-5">
+                        <h2 class="section-title text-center mb-4">
+                            <i class="fas fa-database me-2"></i>Databases
+                        </h2>
+                        <div class="skills-list">
+                            {% for db in skills.databases %}
+                            <div class="skill-item">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-database text-success me-3"></i>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0">{{ db }}</h6>
+                                        <div class="progress mt-2">
+                                            <div class="progress-bar bg-success" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <!-- Operating Systems -->
+                    <div class="col-md-6 mb-5">
+                        <h2 class="section-title text-center mb-4">
+                            <i class="fas fa-desktop me-2"></i>Operating Systems
+                        </h2>
+                        <div class="skills-list">
+                            {% for os in skills.operating_systems %}
+                            <div class="skill-item">
+                                <div class="d-flex align-items-center">
+                                    <i class="fab fa-windows text-primary me-3"></i>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0">{{ os }}</h6>
+                                        <div class="progress mt-2">
+                                            <div class="progress-bar bg-primary" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Areas of Interest Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">
+                    <i class="fas fa-brain me-2"></i>Areas of Interest
+                </h2>
+                <div class="row">
+                    {% for interest in skills.interests %}
+                    <div class="col-md-4 mb-4">
+                        <div class="interest-card text-center">
+                            <div class="interest-icon mb-3">
+                                {% if 'AI' in interest or 'Intelligence' in interest %}
+                                    <i class="fas fa-robot fa-3x text-info"></i>
+                                {% elif 'Data' in interest %}
+                                    <i class="fas fa-chart-bar fa-3x text-success"></i>
+                                {% elif 'Software' in interest %}
+                                    <i class="fas fa-cogs fa-3x text-primary"></i>
+                                {% else %}
+                                    <i class="fas fa-lightbulb fa-3x text-warning"></i>
+                                {% endif %}
+                            </div>
+                            <h5>{{ interest }}</h5>
+                            <p class="text-muted">Passionate about exploring and learning</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interpersonal Skills Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">
+                    <i class="fas fa-users me-2"></i>Interpersonal Skills
+                </h2>
+                <div class="row">
+                    {% for skill in skills.interpersonal_skills %}
+                    <div class="col-md-6 mb-4">
+                        <div class="soft-skill-card">
+                            <div class="d-flex align-items-center">
+                                <div class="skill-icon me-3">
+                                    {% if 'Leadership' in skill %}
+                                        <i class="fas fa-crown text-warning"></i>
+                                    {% elif 'Management' in skill %}
+                                        <i class="fas fa-tasks text-primary"></i>
+                                    {% elif 'Decision' in skill %}
+                                        <i class="fas fa-lightbulb text-info"></i>
+                                    {% elif 'Speaking' in skill or 'Writing' in skill %}
+                                        <i class="fas fa-comments text-success"></i>
+                                    {% elif 'Team' in skill %}
+                                        <i class="fas fa-users text-primary"></i>
+                                    {% else %}
+                                        <i class="fas fa-star text-warning"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0">{{ skill }}</h6>
+                                    <div class="progress mt-2">
+                                        <div class="progress-bar bg-warning" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Languages Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="section-title text-center mb-5">
+                    <i class="fas fa-language me-2"></i>Languages Known
+                </h2>
+                <div class="row">
+                    {% for language in skills.languages %}
+                    <div class="col-md-4 mb-4">
+                        <div class="language-card text-center">
+                            <div class="language-icon mb-3">
+                                {% if language == 'English' %}
+                                    <i class="fas fa-flag-usa fa-3x text-primary"></i>
+                                {% elif language == 'Hindi' %}
+                                    <i class="fas fa-flag fa-3x text-success"></i>
+                                {% elif language == 'Punjabi' %}
+                                    <i class="fas fa-flag fa-3x text-warning"></i>
+                                {% else %}
+                                    <i class="fas fa-language fa-3x text-info"></i>
+                                {% endif %}
+                            </div>
+                            <h5>{{ language }}</h5>
+                            <div class="language-level">
+                                <span class="badge bg-success">Fluent</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Summary Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="skills-summary-card">
+                    <h2 class="text-center mb-4">Skills Summary</h2>
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3">
+                            <div class="summary-item">
+                                <h3 class="text-primary fw-bold">{{ skills.programming_languages|length }}</h3>
+                                <p class="text-muted">Programming Languages</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="summary-item">
+                                <h3 class="text-success fw-bold">{{ skills.databases|length }}</h3>
+                                <p class="text-muted">Databases</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="summary-item">
+                                <h3 class="text-info fw-bold">{{ skills.interpersonal_skills|length }}</h3>
+                                <p class="text-muted">Soft Skills</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="summary-item">
+                                <h3 class="text-warning fw-bold">{{ skills.languages|length }}</h3>
+                                <p class="text-muted">Languages</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-4">Ready to Collaborate?</h2>
+                <p class="lead mb-4">
+                    I'm always eager to work on new projects and learn new technologies. 
+                    Let's discuss how we can work together!
+                </p>
+                <div class="cta-buttons">
+                    <a href="{{ url_for('projects_page') }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-code me-2"></i>View My Projects
+                    </a>
+                    <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-envelope me-2"></i>Contact Me
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Kartik - Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center min-vh-100">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4">
+                        Hi, I'm <span class="text-primary">Kartik</span>
+                    </h1>
+                    <h2 class="h3 text-muted mb-4">
+                        Computer Science Engineering Student
+                    </h2>
+                    <p class="lead mb-4">
+                        A well-organized, creative and goal-oriented undergraduate possessing excellent communication, 
+                        problem-solving and leadership skills with a flair to explore suitable avenues in Computer Science Engineering 
+                        while developing advanced projects with efficiency and quality.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="{{ url_for('projects_page') }}" class="btn btn-primary btn-lg me-3 mb-2">
+                            <i class="fas fa-code me-2"></i>View Projects
+                        </a>
+                        <a href="{{ url_for('download_resume') }}" class="btn btn-outline-dark btn-lg mb-2">
+                            <i class="fas fa-download me-2"></i>Download Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image text-center">
+                    <div class="profile-image-container">
+                        <img src="{{ url_for('static', filename='images/profile.jpg') }}" 
+                             alt="Kartik" 
+                             class="profile-image img-fluid rounded-circle shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Info Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="quick-info-card">
+                    <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                    <h4>Education</h4>
+                    <p class="text-muted">B.Tech in AI & ML</p>
+                    <p class="small">Chandigarh Group of Colleges</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="quick-info-card">
+                    <i class="fas fa-code fa-3x text-primary mb-3"></i>
+                    <h4>Projects</h4>
+                    <p class="text-muted">3+ Projects</p>
+                    <p class="small">Flutter, Web Development</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="quick-info-card">
+                    <i class="fas fa-certificate fa-3x text-primary mb-3"></i>
+                    <h4>Certifications</h4>
+                    <p class="text-muted">4+ Certifications</p>
+                    <p class="small">AWS, Python, AI</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="quick-info-card">
+                    <i class="fas fa-trophy fa-3x text-primary mb-3"></i>
+                    <h4>Achievements</h4>
+                    <p class="text-muted">SIH'23 2nd Round</p>
+                    <p class="small">Qualified</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Preview Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-5">Technical Skills</h2>
+                <div class="skills-preview">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="skill-category">
+                                <h5><i class="fas fa-laptop-code me-2"></i>Programming</h5>
+                                <div class="skill-tags">
+                                    <span class="badge bg-primary me-1 mb-1">C</span>
+                                    <span class="badge bg-primary me-1 mb-1">C++</span>
+                                    <span class="badge bg-primary me-1 mb-1">Java</span>
+                                    <span class="badge bg-primary me-1 mb-1">Flutter</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="skill-category">
+                                <h5><i class="fas fa-database me-2"></i>Web & Database</h5>
+                                <div class="skill-tags">
+                                    <span class="badge bg-success me-1 mb-1">HTML</span>
+                                    <span class="badge bg-success me-1 mb-1">CSS</span>
+                                    <span class="badge bg-success me-1 mb-1">MySQL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="skill-category">
+                                <h5><i class="fas fa-brain me-2"></i>Interests</h5>
+                                <div class="skill-tags">
+                                    <span class="badge bg-info me-1 mb-1">AI</span>
+                                    <span class="badge bg-info me-1 mb-1">Data Science</span>
+                                    <span class="badge bg-info me-1 mb-1">Software Engineering</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="{{ url_for('skills_page') }}" class="btn btn-outline-primary">
+                        View All Skills <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Projects Preview -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-5">Latest Projects</h2>
+                <div class="row">
+                    {% for project in projects[:2] %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 project-card">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ project.title }}</h5>
+                                <p class="card-text">{{ project.description[:100] }}...</p>
+                                <div class="project-tech mb-3">
+                                    {% for tech in project.technologies %}
+                                    <span class="badge bg-secondary me-1">{{ tech }}</span>
+                                    {% endfor %}
+                                </div>
+                                <a href="{{ url_for('projects_page') }}" class="btn btn-sm btn-outline-primary">
+                                    Learn More
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="mt-4">
+                    <a href="{{ url_for('projects_page') }}" class="btn btn-primary">
+                        View All Projects <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title mb-4">Let's Work Together</h2>
+                <p class="lead mb-4">
+                    I'm always interested in new opportunities and exciting projects. 
+                    Feel free to reach out if you'd like to collaborate or just want to say hello!
+                </p>
+                <div class="contact-cta-buttons">
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-envelope me-2"></i>Get In Touch
+                    </a>
+                    <a href="https://www.linkedin.com/in/kartik-kumar-7677aa243/" 
+                       class="btn btn-outline-primary btn-lg" target="_blank">
+                        <i class="fab fa-linkedin me-2"></i>Connect on LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 
